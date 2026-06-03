@@ -1,0 +1,50 @@
+<div class="container animate-fade-in flex-col" style="min-height: 100vh; justify-content: space-between;">
+
+
+  <header class="app-header">
+    <div class="brand-wrapper">
+      <div class="brand-logo">
+        <span class="material-icons">cloud_queue</span>
+      </div>
+      <div>
+        <h1 class="brand-title">
+         <span>FLOWSTATUS</span>
+        </h1>
+        
+      </div>
+    </div>
+
+    <div>
+      <button id="unit-toggle"
+              (click)="weatherState.toggleUnit()"
+              class="btn"
+              title="Toggle Scale">
+        
+        <span class="material-icons">thermostate</span>
+        {{ weatherState.temperatureUnit() === 'C' ? 'Celsius (°C)' : 'Fahrenheit (°F)' }}
+      </button>
+    </div>
+  </header>
+
+
+  <main style="flex: 1;">
+
+    
+    <div class="dashboard-grid">
+
+
+      <section class="sidebar-column">
+        <app-searching></app-searching>
+        <app-history></app-history>
+      </section>
+
+
+      <section>
+        <app-weather></app-weather>
+      </section>
+
+    </div>
+  </main>
+
+ 
+</div>

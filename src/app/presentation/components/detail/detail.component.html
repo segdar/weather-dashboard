@@ -1,0 +1,177 @@
+<div class="container animate-fade-in flex-col" style="padding-top: 1.5rem; padding-bottom: 2rem;">
+
+  @if (weatherState.currentCity(); as city) {
+
+  <nav class="top-navigation-bar">
+    <a routerLink="/"
+       class="btn btn-secondary"
+       title="Volver a la central de monitoreo">
+      <span class="material-icons">arrow_back</span>
+      Volver Metereología
+    </a>
+
+
+    <button (click)="weatherState.toggleUnit()"
+            class="btn">
+      <span class="material-icons">thermostat</span>
+     
+      {{ weatherState.temperatureUnit() === 'C' ? '°C' : '°F' }}
+    </button>
+  </nav>
+
+
+  <main style="display: flex; flex-direction: column; gap: 1.5rem;">
+
+ 
+    <header class="extended-header">
+      <div class="weather-header-left">
+        <span class="weather-emoji-vibe">{{ city.condition }}</span>
+        <div>
+          <div class="weather-location-name">
+            <span>{{ city.city }}</span>
+            <span class="country-pill">{{ city.country }}</span>
+          
+          </div>
+          <p class="weather-last-checked">Extended Meteorological Satellite Reports</p>
+        </div>
+      </div>
+
+      <span class="condition-badge">
+        {{ city.condition }}
+      </span>
+    </header>
+
+
+    <section class="extended-analytics-grid">
+
+  
+      <div class="metric-card-box">
+        <div class="metric-header">
+          <span class="metric-header-icon">
+            <span class="material-icons">air</span>
+          </span>
+          <h2 class="metric-header-title">Viento y Vectors</h2>
+        </div>
+
+
+        <div class="compass-indicator-wrapper">
+          <div class="compass-circle">
+
+            
+            <span class="material-icons"> navigation</span>
+            <span class="compass-compass-heading compass-heading-n">N</span>
+            <span class="compass-compass-heading compass-heading-s">S</span>
+          </div>
+          <span class="compass-sub-label">Rosa de los vientos</span>
+        </div>
+
+        <div class="metrics-row-list">
+          <div class="metric-row-item">
+            <span class="metric-row-item-label">Velocidad</span>
+            <span class="metric-row-item-value">{{ city.windSpeed }} m/s</span>
+          </div>
+          <div class="metric-row-divider"></div>
+          <div class="metric-row-item">
+            <span class="metric-row-item-label">Conversión</span>
+            <span class="metric-row-item-value">{{ (city.windSpeed * 3.6).toFixed(1) }} km/h</span>
+          </div>
+          <div class="metric-row-divider"></div>
+          
+        </div>
+      </div>
+
+
+      <div class="metric-card-box">
+        <div class="metric-header">
+          <span class="metric-header-icon">
+            <span class="material-icons"> water_drop</span> 
+          </span>
+          <h2 class="metric-header-title">Humedad y Sol</h2>
+        </div>
+
+
+        <div class="humidity-display-banner">
+          <div>
+            <span class="humidity-banner-heading">Humedad Relativa</span>
+            <div class="humidity-large-number">{{ city.humidity }}%</div>
+          </div>
+
+          <div class="humidity-ring-circle">
+            {{ city.humidity }}%
+          </div>
+        </div>
+
+        <div class="day-cycles-section">
+          <div class="cycle-link-row">
+            <span class="material-icons">wb_sunny</span>
+            
+          
+          </div>
+          <div class="metric-row-divider"></div>
+          <div class="cycle-link-row">
+            <span class="material-icons">nights_stay</span>
+            <div class="cycle-link-flex">
+              <span class="cycle-link-label">Atardecer</span>
+             
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="metric-card-box">
+        <div class="metric-header">
+          <span class="metric-header-icon">
+            <span class="material-icons">speed</span>
+         
+          </span>
+          <h2 class="metric-header-title">Presión Barométrica</h2>
+        </div>
+
+        <div style="background: rgba(255,255,255,0.02); padding: 1rem; border-radius: 12px; border: 1px solid rgba(255,255,255,0.05);">
+          <span class="humidity-banner-heading">Presión Atmosférica</span>
+         
+        </div>
+
+        <div class="influence-description-block">
+          <span class="influence-strong-title">Influencia Ambiental:</span>
+       
+        </div>
+        <p class="pressure-sub-note">
+          Varía según la altitud y oscilaciones térmicas de la masa gaseosa.
+        </p>
+      </div>
+
+    </section>
+
+
+    <footer class="extended-summary-footer">
+      <div>
+        <h3 class="footer-summary-headline">Contexto Científico & Resumen</h3>
+        <p class="footer-summary-body-text">
+          A las {{ city.updatedAt| date:'shortTime' }}, las coordinadas meteorológicas calculadas indican que {{ city.city }}   El flujo de aire corre a {{ city.windSpeed }} m/s.
+        </p>
+      </div>
+      <a routerLink="/"
+         class="btn btn-primary"
+         style="flex-shrink: 0;">
+        Regresar
+      </a>
+    </footer>
+
+  </main>
+  } @else {
+
+  <div class="card-panel text-center animate-fade-in" style="min-height: 380px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem;">
+
+    <span class="material-icons">shield</span>
+    <h3 style="font-size: 1rem; font-weight: bold; color: #ffffff;">Ruta Protegida / Inactiva</h3>
+    <p style="font-size: 0.75rem; color: var(--text-muted); max-width: 340px; line-height: 1.5;">
+      No se ha detectado ninguna sesión activa de telemetría metereológica. Regresa a la pantalla principal.
+    </p>
+    <button routerLink="/" class="btn btn-primary mt-2">
+      Ir al Panel Principal
+    </button>
+  </div>
+  }
+
+</div>

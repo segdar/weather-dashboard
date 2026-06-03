@@ -1,0 +1,40 @@
+<div class="card-panel">
+  <div class="card-title-bar">
+    <h2 class="card-title-text">
+      <span class="material-icons">history</span>
+      Historial Reciente
+    </h2>
+  </div>
+
+
+  @if (history().length > 0) {
+  <ul class="history-list">
+    @for (city of history(); track city) {
+    <li>
+      <button (click)="selectedCity(city)"
+              class="history-item-btn animate-fade-in">
+
+        <span class="item-label text-left truncate">
+          <span class="material-icons">place</span>
+          {{ city }}
+        </span>
+
+        <span class="material-icons">arrow_forward</span>
+      </button>
+    </li>
+    }
+  </ul>
+  } @else {
+  <div class="empty-state-box animate-fade-in">
+    <span class="material-icons">hourglass_empty</span>
+    <span>Sin historial aún.</span>
+  </div>
+  }
+
+</div>
+
+
+
+
+
+

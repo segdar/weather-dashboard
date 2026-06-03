@@ -1,0 +1,95 @@
+  @if (loading()) {
+<div class="card-panel text-center animate-fade-in" style="min-height: 300px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem;">
+  <div class="animate-spin" style="width: 2.25rem; height: 2.25rem; border: 3.5px solid rgba(255,255,255,0.1); border-top: 3.5px solid var(--color-primary); border-radius: 50%;"></div>
+  <p class="text-mono" style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600;">Consultando telemetría atmosférica...</p>
+</div>
+    } @else if (error()) {
+<div class="card-panel text-center animate-fade-in" style="min-height: 300px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; border-color: rgba(239, 68, 68, 0.2);">
+  <div style="width: 2.5rem; height: 2.5rem; border-radius: 50%; background: rgba(239, 68, 68, 0.1); display: flex; align-items: center; justify-content: center; color: #f87171;">
+    <span class="material-icons">errore</span>
+  </div>
+  <h3 style="font-size: 0.85rem; font-weight: 700; color: #ffffff;">Búsqueda Fallida</h3>
+  <p style="font-size: 0.75rem; color: #f87171; max-width: 280px; margin: 0 auto; line-height: 1.4;">{{ error() }}</p>
+  <button 
+          class="btn btn-secondary mt-2">
+    Limpiar Aviso
+  </button>
+</div>
+    } @else if (city()) {
+<div class="card-panel animate-fade-in">
+
+  <div class="weather-card-header">
+    <div class="weather-header-left">
+      
+      <div>
+        <div class="weather-location-name">
+          <span>{{ city()!.city }}</span>
+          <span class="country-pill">{{ city()!.country }}</span>
+         
+        </div>
+ 
+      </div>
+    </div>
+    <span class="condition-badge" >
+      {{ city()!.condition }}
+    </span>
+  </div>
+
+
+  <div class="temp-display-row">
+    <div class="temp-primary-box">
+      <div class="temp-huge-value">
+        {{ (city()!.temperature | tempConverter:unit()).replace('°C','').replace('°F','') }}
+      </div>
+      <div class="temp-unit-block">
+        <span class="temp-unit-label">{{ unit() === 'C' ? '°C' : '°F' }}</span>
+        <div class="apparel-feels-info">
+          <span class="feels-title">Feels Like</span>
+          <span class="feels-value">{{ city()!.condition | tempConverter:unit() }}</span>
+        </div>
+      </div>
+    </div>
+
+  
+  </div>
+
+
+  <div class="weather-advice-banner">
+    <div class="advice-bulb">💡</div>
+    <div>
+      <span class="advice-content-label">Estado Atmosférico</span>
+      <p class="advice-text capitalize">
+        {{ city()!.description }}. Humedad: {{ city()!.humidity }}%.
+      </p>
+    </div>
+  </div>
+
+  <div style="margin-top: 1.25rem; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 1rem; display: flex; justify-content: flex-end;">
+    <button  (click)="viewDetails()"
+            class="btn btn-primary">
+      Ver Detalles Extendidos
+      <span class="material-icons">arrow_forward</span>
+    </button>
+  </div>
+</div>
+    } @else {
+
+<div class="card-panel text-center animate-fade-in" style="min-height: 300px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.75rem;">
+  <div style="width: 3rem; height: 3rem; border-radius: 12px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); display: flex; align-items: center; justify-content: center; color: var(--color-accent);">
+    <span class="material-icons">travel_explore</span>
+  </div>
+  <h3 style="font-size: 0.85rem; font-weight: 700; color: #ffffff;">Monitoreo Inactivo</h3>
+  <p style="font-size: 0.75rem; color: var(--text-muted); max-width: 280px; margin: 0 auto; line-height: 1.5;">
+    Introduce el nombre de una ciudad en el buscador para ver las métricas atmosféricas.
+  </p>
+
+  <div class="suggested-chips-wrapper">
+    @for (suggested of ['Madrid', 'London', 'Tokyo', 'New York']; track suggested) {
+    <button
+            class="suggested-chip">
+      📍 {{ suggested }}
+    </button>
+    }
+  </div>
+</div>
+    }
